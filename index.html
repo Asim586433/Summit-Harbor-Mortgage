@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summit Harbor Mortgage | Home Financing Made Clear</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ===== Design System ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #172033;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary: #0B2545;
+      --secondary: #D4A72C;
+      --bg-light: #F5F7FA;
+      --text: #172033;
+      --white: #FFFFFF;
+      --shadow: 0 8px 30px rgba(11, 37, 69, 0.08);
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    a { text-decoration: none; color: var(--primary); }
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+    h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .section-padding { padding: 72px 0; }
+    .text-center { text-align: center; }
+    .btn {
+      display: inline-block;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1rem;
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #0a1e36; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11,37,69,0.25); }
+    .btn-secondary { background: var(--secondary); color: var(--primary); }
+    .btn-secondary:hover { background: #c49a24; transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: white; }
+    .btn-gold { background: var(--secondary); color: var(--primary); font-weight: 700; }
+    .btn-gold:hover { background: #b88c1e; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: 0.2s;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--secondary); }
+    .nav-desktop {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-desktop a {
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-desktop a:hover { color: var(--primary); border-bottom-color: var(--secondary); }
+    .nav-ctas { display: flex; gap: 12px; align-items: center; }
+    .nav-ctas .btn { padding: 10px 22px; font-size: 0.9rem; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: white;
+      padding: 20px 0;
+      border-top: 1px solid #eef1f5;
+      gap: 16px;
+    }
+    .mobile-nav a {
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    .mobile-nav .btn { width: 100%; text-align: center; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e9edf3 100%);
+      padding: 80px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 { font-size: 3.4rem; margin-bottom: 20px; color: var(--primary); }
+    .hero p { font-size: 1.2rem; color: #2d3a4f; max-width: 520px; margin-bottom: 32px; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-image img { border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    /* ===== Cards ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      text-align: center;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(11,37,69,0.08); }
+    .card i { font-size: 2.4rem; color: var(--secondary); margin-bottom: 12px; }
+    .card h4 { font-size: 1.3rem; margin-bottom: 8px; }
+
+    .trust-icons {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin: 32px 0;
+    }
+    .trust-item { text-align: center; }
+    .trust-item i { font-size: 2.6rem; color: var(--secondary); }
+    .trust-item strong { display: block; font-size: 1.6rem; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      gap: 24px;
+      counter-reset: step;
+    }
+    .step {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      background: var(--secondary);
+      color: var(--primary);
+      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .rate-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 20px;
+    }
+    .rate-card {
+      background: white;
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--secondary);
+    }
+    .rate-card .rate { font-size: 2rem; font-weight: 700; color: var(--primary); }
+    .disclaimer { font-size: 0.8rem; color: #5a6a7a; margin-top: 12px; }
+
+    /* ===== FORMS ===== */
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #d8dfe8;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: 2px solid var(--secondary);
+      border-color: transparent;
+    }
+    .multi-step { max-width: 700px; margin: 0 auto; }
+    .step-content { display: block; }
+    .step-content.hidden { display: none; }
+    .step-nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 24px; }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 28px;
+    }
+    .testimonial {
+      background: white;
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-style: italic;
+    }
+    .testimonial .name { font-weight: 700; font-style: normal; margin-top: 12px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.9);
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 40px;
+    }
+    .footer-grid h5 { color: white; margin-bottom: 16px; font-size: 1.1rem; }
+    .footer-grid a { color: #bcc9db; display: block; margin: 6px 0; }
+    .footer-grid a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 32px;
+      padding-top: 24px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .equal-housing { display: flex; align-items: center; gap: 8px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.8rem; }
+      .nav-desktop { display: none; }
+      .hamburger { display: block; }
+      .mobile-nav.open { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.2rem; }
+      .section-padding { padding: 48px 0; }
+      .trust-icons { gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    /* utilities */
+    .bg-light { background: var(--bg-light); }
+    .flex-center { display: flex; align-items: center; gap: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-16 { margin-bottom: 16px; }
+    .gap-8 { gap: 8px; }
+    .text-small { font-size: 0.9rem; }
+    .compliance-note { background: #f0f3f8; padding: 12px 20px; border-radius: 8px; border-left: 4px solid var(--secondary); }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><a href="#"><span>Summit</span>Harbor</a></div>
+      <nav class="nav-desktop">
+        <a href="#">Home</a>
+        <a href="#loan-programs">Loan Programs</a>
+        <a href="#officers">Loan Officers</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#resources">Resources</a>
+        <a href="#blog">Blog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <div class="nav-ctas">
+          <a href="#preapproval" class="btn btn-primary">Get Pre-Approved</a>
+          <a href="#contact" class="btn btn-secondary">Talk to a Loan Officer</a>
+        </div>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <a href="#">Home</a>
+      <a href="#loan-programs">Loan Programs</a>
+      <a href="#officers">Loan Officers</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#resources">Resources</a>
+      <a href="#blog">Blog</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#preapproval" class="btn btn-primary">Get Pre-Approved</a>
+      <a href="#contact" class="btn btn-secondary">Talk to a Loan Officer</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Expert Mortgage Solutions. Personal Guidance. Real Results.</h1>
+        <p>Summit Harbor Mortgage helps buyers and homeowners find the right financing with clarity and confidence.</p>
+        <div class="hero-ctas">
+          <a href="#preapproval" class="btn btn-primary">Get Pre-Approved</a>
+          <a href="#contact" class="btn btn-outline">Talk to an Expert</a>
+        </div>
+        <div class="trust-icons" style="margin-top:32px; justify-content:flex-start;">
+          <div class="trust-item"><i class="fas fa-star"></i><strong>5-Star</strong> Client Service</div>
+          <div class="trust-item"><i class="fas fa-user-tie"></i><strong>Experienced</strong> Loan Officers</div>
+          <div class="trust-item"><i class="fas fa-file-signature"></i><strong>1,000+</strong> Loans Supported</div>
+        </div>
+      </div>
+      <div class="hero-image"><img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern family home" /></div>
+    </div>
+  </section>
+
+  <!-- ===== LOAN PROGRAMS ===== -->
+  <section id="loan-programs" class="section-padding">
+    <div class="container text-center">
+      <h2>Loan Programs</h2>
+      <div class="card-grid">
+        <div class="card"><i class="fas fa-home"></i><h4>Purchase a Home</h4><a href="#" class="text-small">Learn more →</a></div>
+        <div class="card"><i class="fas fa-sync-alt"></i><h4>Refinance</h4><a href="#" class="text-small">Learn more →</a></div>
+        <div class="card"><i class="fas fa-flag-usa"></i><h4>FHA Loans</h4><a href="#" class="text-small">Learn more →</a></div>
+        <div class="card"><i class="fas fa-shield-alt"></i><h4>VA Loans</h4><a href="#" class="text-small">Learn more →</a></div>
+        <div class="card"><i class="fas fa-tree"></i><h4>USDA Loans</h4><a href="#" class="text-small">Learn more →</a></div>
+        <div class="card"><i class="fas fa-chart-line"></i><h4>Jumbo Loans</h4><a href="#" class="text-small">Learn more →</a></div>
+        <div class="card"><i class="fas fa-hand-holding-usd"></i><h4>Conventional</h4><a href="#" class="text-small">Learn more →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="section-padding bg-light">
+    <div class="container text-center">
+      <h2>Why Choose Summit Harbor</h2>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px,1fr));">
+        <div class="card"><i class="fas fa-map-marker-alt"></i><h4>Local Experts</h4></div>
+        <div class="card"><i class="fas fa-handshake"></i><h4>Competitive Options</h4></div>
+        <div class="card"><i class="fas fa-comment-dots"></i><h4>Clear Communication</h4></div>
+        <div class="card"><i class="fas fa-bolt"></i><h4>Fast Pre-Approvals</h4></div>
+        <div class="card"><i class="fas fa-user-check"></i><h4>Personalized Guidance</h4></div>
+        <div class="card"><i class="fas fa-lock"></i><h4>Secure Application</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="section-padding">
+    <div class="container text-center">
+      <h2>Your Mortgage Process</h2>
+      <div class="process-steps">
+        <div class="step">Apply</div>
+        <div class="step">Review Options</div>
+        <div class="step">Get Pre-Approved</div>
+        <div class="step">Find Your Home</div>
+        <div class="step">Underwriting</div>
+        <div class="step">Close</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RATES ===== -->
+  <section class="section-padding bg-light">
+    <div class="container text-center">
+      <h2>Sample Rates</h2>
+      <div class="rate-cards">
+        <div class="rate-card"><div class="rate">6.75%</div>30-Year Fixed</div>
+        <div class="rate-card"><div class="rate">5.99%</div>15-Year Fixed</div>
+        <div class="rate-card"><div class="rate">6.25%</div>FHA</div>
+        <div class="rate-card"><div class="rate">6.50%</div>VA</div>
+      </div>
+      <p class="disclaimer">Sample rates for demonstration purposes only. Rates subject to change and not a commitment to lend.</p>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section-padding">
+    <div class="container text-center">
+      <h2>What Our Clients Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">“Summit Harbor made the process so smooth. I felt guided every step.”<div class="name">— Sarah K.</div></div>
+        <div class="testimonial">“They found me a great rate and were always available for questions.”<div class="name">— James R.</div></div>
+        <div class="testimonial">“As a first-time buyer, I really appreciated their patience and clarity.”<div class="name">— Maria D.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="section-padding" style="background: var(--primary); color: white;">
+    <div class="container text-center">
+      <h2 style="color:white;">Ready to Take the Next Step?</h2>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:24px;">
+        <a href="#preapproval" class="btn btn-gold">Start Pre-Approval</a>
+        <a href="#contact" class="btn btn-outline" style="border-color:white; color:white;">Speak With a Loan Officer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / PRE-APPROVAL (simplified multi-step) ===== -->
+  <section id="preapproval" class="section-padding bg-light">
+    <div class="container">
+      <h2 class="text-center">Get Pre-Approved</h2>
+      <div class="multi-step" id="preapprovalForm">
+        <!-- Step 1 -->
+        <div class="step-content" data-step="1">
+          <h3>Your Goal</h3>
+          <div class="form-group"><label>I am looking to:</label>
+            <select><option>Purchase</option><option>Refinance</option></select>
+          </div>
+          <button class="btn btn-primary next-step">Next</button>
+        </div>
+        <!-- Step 2 -->
+        <div class="step-content hidden" data-step="2">
+          <h3>Property</h3>
+          <div class="form-group"><label>Property type</label><input placeholder="Single-family, condo..." /></div>
+          <div class="form-group"><label>Estimated price</label><input placeholder="$350,000" /></div>
+          <button class="btn btn-primary next-step">Next</button>
+        </div>
+        <!-- Step 3 -->
+        <div class="step-content hidden" data-step="3">
+          <h3>Financing</h3>
+          <div class="form-group"><label>Down payment %</label><input placeholder="10" /></div>
+          <div class="form-group"><label>First-time buyer?</label><select><option>Yes</option><option>No</option></select></div>
+          <button class="btn btn-primary next-step">Next</button>
+        </div>
+        <!-- Step 4 -->
+        <div class="step-content hidden" data-step="4">
+          <h3>Contact</h3>
+          <div class="form-group"><label>First name</label><input placeholder="John" /></div>
+          <div class="form-group"><label>Last name</label><input placeholder="Doe" /></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com" /></div>
+          <div class="form-group"><label>Phone</label><input placeholder="(555) 123-4567" /></div>
+          <button class="btn btn-primary next-step">Next</button>
+        </div>
+        <!-- Step 5 -->
+        <div class="step-content hidden" data-step="5">
+          <h3>Consent & Review</h3>
+          <div class="form-group"><label><input type="checkbox" /> I agree to the disclosure and consent to be contacted.</label></div>
+          <div class="compliance-note">Placeholder disclosure – must be reviewed by compliance/legal.</div>
+          <button class="btn btn-gold" id="submitPreapproval">Submit Application</button>
+          <div id="successMsg" style="display:none; margin-top:20px; background:#d4edda; padding:16px; border-radius:8px;">✅ Thank you! Your pre-approval request has been received.</div>
+        </div>
+        <div class="step-nav"><button class="btn btn-outline" id="prevStep" style="display:none;">Back</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOAN OFFICERS (demo) ===== -->
+  <section id="officers" class="section-padding">
+    <div class="container text-center">
+      <h2>Our Loan Officers</h2>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px,1fr));">
+        <div class="card"><i class="fas fa-user-circle fa-3x"></i><h4>Jason Miller</h4><p>Senior Loan Officer<br>NMLS #1234567</p><a href="#" class="btn btn-primary btn-sm">View Profile</a></div>
+        <div class="card"><i class="fas fa-user-circle fa-3x"></i><h4>Emily Carter</h4><p>Mortgage Loan Officer<br>NMLS #2345678</p><a href="#" class="btn btn-primary btn-sm">View Profile</a></div>
+        <div class="card"><i class="fas fa-user-circle fa-3x"></i><h4>Michael Brooks</h4><p>Senior Mortgage Advisor<br>NMLS #3456789</p><a href="#" class="btn btn-primary btn-sm">View Profile</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALCULATOR ===== -->
+  <section id="calculator" class="section-padding bg-light">
+    <div class="container text-center">
+      <h2>Mortgage Calculator</h2>
+      <div style="max-width:600px; margin:0 auto;">
+        <div class="form-group"><label>Home Price</label><input id="homePrice" value="350000" /></div>
+        <div class="form-group"><label>Down Payment</label><input id="downPayment" value="70000" /></div>
+        <div class="form-group"><label>Interest Rate (%)</label><input id="interestRate" value="6.75" /></div>
+        <div class="form-group"><label>Loan Term (years)</label><input id="loanTerm" value="30" /></div>
+        <div class="form-group"><label>Property Tax (monthly)</label><input id="propertyTax" value="250" /></div>
+        <div class="form-group"><label>Insurance (monthly)</label><input id="insurance" value="100" /></div>
+        <button class="btn btn-primary" id="calcBtn">Calculate</button>
+        <div id="calcResult" style="margin-top:24px; background:white; padding:20px; border-radius:12px; box-shadow:var(--shadow);">
+          <p><strong>Principal & Interest:</strong> $<span id="pi">0</span></p>
+          <p><strong>Taxes:</strong> $<span id="tax">0</span></p>
+          <p><strong>Insurance:</strong> $<span id="ins">0</span></p>
+          <p><strong>Total Monthly:</strong> $<span id="total">0</span></p>
+          <p class="disclaimer">Estimates for informational purposes only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h5>Loan Programs</h5><a href="#">Purchase</a><a href="#">Refinance</a><a href="#">FHA</a><a href="#">VA</a></div>
+        <div><h5>Company</h5><a href="#about">About</a><a href="#officers">Loan Officers</a><a href="#contact">Contact</a></div>
+        <div><h5>Resources</h5><a href="#">First-Time Guide</a><a href="#">Glossary</a><a href="#">FAQs</a></div>
+        <div><h5>Contact</h5><p><i class="fas fa-phone"></i> (555) 247-8100</p><p><i class="fas fa-envelope"></i> hello@summitharbormortgage.com</p></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="equal-housing"><i class="fas fa-home"></i> Equal Housing Opportunity</div>
+        <div>NMLS #9999999 | State Licensing info placeholder</div>
+        <div><a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Accessibility</a></div>
+        <div>&copy; 2026 Summit Harbor Mortgage</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    });
+
+    // Multi-step pre-approval
+    let currentStep = 1;
+    const steps = document.querySelectorAll('.step-content');
+    const prevBtn = document.getElementById('prevStep');
+    function showStep(step) {
+      steps.forEach((el, idx) => {
+        el.classList.toggle('hidden', idx !== step-1);
+      });
+      prevBtn.style.display = step === 1 ? 'none' : 'inline-block';
+    }
+    document.querySelectorAll('.next-step').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (currentStep < 5) { currentStep++; showStep(currentStep); }
+      });
+    });
+    prevBtn.addEventListener('click', function() {
+      if (currentStep > 1) { currentStep--; showStep(currentStep); }
+    });
+    document.getElementById('submitPreapproval').addEventListener('click', function() {
+      document.getElementById('successMsg').style.display = 'block';
+      // In production: send data to CRM/webhook
+    });
+
+    // Calculator
+    document.getElementById('calcBtn').addEventListener('click', function() {
+      const price = parseFloat(document.getElementById('homePrice').value) || 0;
+      const down = parseFloat(document.getElementById('downPayment').value) || 0;
+      const rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12 || 0;
+      const term = parseFloat(document.getElementById('loanTerm').value) * 12 || 1;
+      const tax = parseFloat(document.getElementById('propertyTax').value) || 0;
+      const ins = parseFloat(document.getElementById('insurance').value) || 0;
+      const loanAmt = price - down;
+      let pi = 0;
+      if (rate > 0 && term > 0) {
+        pi = loanAmt * rate * Math.pow(1+rate, term) / (Math.pow(1+rate, term)-1);
+      }
+      document.getElementById('pi').textContent = pi.toFixed(2);
+      document.getElementById('tax').textContent = tax.toFixed(2);
+      document.getElementById('ins').textContent = ins.toFixed(2);
+      document.getElementById('total').textContent = (pi + tax + ins).toFixed(2);
+    });
+    document.getElementById('calcBtn').click(); // initial
+
+    // Simple analytics placeholder (GA4 / Meta pixel hook)
+    console.log('Analytics placeholders: GA4, Meta Pixel ready. Events: lead_start, lead_submit, phone_click, etc.');
+    // In production: initialize from env vars
+  </script>
+</body>
+</html>
